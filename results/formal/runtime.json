@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-28T03:43:37.150142+00:00",
+  "seconds": 63.88496329999998,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "system": "Windows",
+  "machine": "AMD64",
+  "blas_threads": 1,
+  "config_sha256": "53bd86a2e91288de5e2d5188a341179b901e1e3649167ec051ac42ebcfd70231",
+  "protocol_sha256": "7f7660fcb7c4de6937c9d39f97bfdc4871e2c09058b6bf6fd7dd9e70ac3a5f78"
+}

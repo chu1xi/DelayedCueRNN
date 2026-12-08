@@ -1,0 +1,5 @@
+{
+  "axes": 64, "trials_per_cell": 512, "quick_axes": 8, "quick_trials_per_cell": 96,
+  "stimulus_stream": 831, "noise_stream": 832, "axis_stream": 833,
+  "bootstrap_seed": 20261130, "bootstrap_draws": 20000, "null_quantile": 0.95
+}

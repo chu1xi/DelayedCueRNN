@@ -1,0 +1,62 @@
+{
+  "seeds": [
+    1009,
+    1013,
+    1019,
+    1021,
+    1031,
+    1033,
+    1039,
+    1049
+  ],
+  "axes": 64,
+  "trials_per_cell": 512,
+  "config_sha256": "4c2e4be2a926ee33082b21564a93fd10f5a068aa1667b231eb19ea7608fd9454",
+  "protocol_sha256": "1b2e60576f55abb2d3e0cf0cecc384794871673b8c66cbd92f2722e0a8281f0c",
+  "source_files": {
+    "1009": {
+      "weights.npz": "3cc3b8a02490e413ffe98e258adb8c23ece876e1254216802fe0d46a0777cc76",
+      "training.npz": "7f27e2aa97cb7b491b7930a21aa9603aac7f21ee714581652ba684fb5e9757f4"
+    },
+    "1013": {
+      "weights.npz": "48dbe5ad32ffe385bd6d1c71313fb8387ba03a311ef1d95cea093903430917ea",
+      "training.npz": "d4780107428ffa53ea5cf077d2f2b9f4e95adaef108f6e27561205689b7faebe"
+    },
+    "1019": {
+      "weights.npz": "5bf277d8cb1f0f469fd21319a9999f228f6b47c51dd4bf5f1d125ef03614df11",
+      "training.npz": "504ce307c78257b483fb53debf5d2d4ab537e80c8698b234e45c2f39884e1a41"
+    },
+    "1021": {
+      "weights.npz": "153cdb3b8c889031650326f86922cf42daed8fabc419a65319362213221cf049",
+      "training.npz": "141a4e6788486a58a10929b76d32f1aebe4fee1bdd9939457f791326956512a7"
+    },
+    "1031": {
+      "weights.npz": "facbe9739ba9cbf8dee0d74ac5da97d378e073d8a2fa9a0e4e969435995a6d0e",
+      "training.npz": "dff24049516709ef21cf1034f7bd042fe69fb545107576c500681e62d533db77"
+    },
+    "1033": {
+      "weights.npz": "dbdc71a11d07be22531562a13037d255333a8863e497bdda345c706a51134343",
+      "training.npz": "8868ab487ffd72b4d53d07b75eb0485653399b90259448661919cb8df5a1c6b5"
+    },
+    "1039": {
+      "weights.npz": "1b08fb8a1303fb1d88b6d5f33c592db10af8fa2a1e7f58394f0480f7d6d44a25",
+      "training.npz": "38b8a4b7c2aea01309de28b510b0cf178ea979649944dbc0b575a8e49e8cc7e5"
+    },
+    "1049": {
+      "weights.npz": "292f95630959f4b9d3e843d55ce2ac6bd8c415f31405a83346c0982595b81f30",
+      "training.npz": "3b1440e8256b5ec76f64ff30ae15c536e70c775f5871ef84cfc817db5a51cf4f"
+    }
+  },
+  "network_config_sha256": "5de9f00f7b99842394b17dfbcaadbab57be8320746ee6810ea6839d3287cb8d3",
+  "fit_sha256": "d858a9b31ccae5314fcef2e335236106d71e731a10a06be7e04853159307222d",
+  "decision": {
+    "bound": 4,
+    "sigma": 1.4,
+    "nondecision_ms": 408.34612393000475,
+    "loss": 0.1957930737602291,
+    "accuracy": 0.95703125,
+    "median_ms": 622.0360937485109,
+    "iqr_ms": 189.5184865692136
+  },
+  "quick": false
+}

@@ -1,0 +1,10 @@
+{
+  "initial": {
+    "n": 27,
+    "balanced_accuracy_usual_minus_rare_pp": 1.647181709252199
+  },
+  "replication": {
+    "n": 39,
+    "balanced_accuracy_usual_minus_rare_pp": 0.5748884601366031
+  }
+}

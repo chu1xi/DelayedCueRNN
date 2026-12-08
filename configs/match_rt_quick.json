@@ -1,0 +1,9 @@
+{
+  "seeds": [569], "gaps": [20, 44], "dt_ms": 50, "stim_steps": 3,
+  "hidden": 40, "update_fraction": 0.6, "batch": 80, "updates": 360, "warmup": 80,
+  "post_train": 14, "post_test": 40, "sensory_noise": 0.75,
+  "learning_rate": 0.0025, "clip_norm": 2.0, "wait_loss": 0.20,
+  "cal_trials": 48, "test_trials": 96, "mean_trials": 128,
+  "bounds": [2, 4, 6, 8], "noises": [0.8, 1.4, 2.2, 3.0],
+  "bootstrap_seed": 20261130, "bootstrap_draws": 20000
+}

@@ -1,0 +1,11 @@
+{
+  "mode": "frozen",
+  "started_utc": "2026-11-30T01:38:30.860651+00:00",
+  "seconds": 5.350018000000091,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "system": "Windows-11-10.0.22631-SP0",
+  "machine": "AMD64",
+  "plan_sha256": "71392d02800f17074ca90566d900105d6b6ea51ae0ab66d587675656a01e488e",
+  "config_sha256": "e4d4c202e5128099a0a2222e3efa0a56b190232028c3b4879c6393404ecb497c"
+}

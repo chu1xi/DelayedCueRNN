@@ -1,0 +1,28 @@
+{
+  "original_seeds": [
+    503,
+    509,
+    521,
+    523,
+    541,
+    547,
+    557,
+    563
+  ],
+  "replication_seeds": [
+    1009,
+    1013,
+    1019,
+    1021,
+    1031,
+    1033,
+    1039,
+    1049
+  ],
+  "fixed_readout_sha256": "d858a9b31ccae5314fcef2e335236106d71e731a10a06be7e04853159307222d",
+  "original_config_sha256": "26a35fc15c6ac0e81357e4cdef725b002aea1da89d35cfabd5c5ce5114849258",
+  "new_config_sha256": "5de9f00f7b99842394b17dfbcaadbab57be8320746ee6810ea6839d3287cb8d3",
+  "seed_config_sha256": "aa2f961da2faa41d2a624e630afd66116e16ad93d4ad0087ef2311c510fcd31a",
+  "replication_protocol_sha256": "8b6a1bced1808e3f41300eb8e7485cb9b5bec5b344feb4b7bc4de82aa980a1fc",
+  "direction_protocol_sha256": "1b2e60576f55abb2d3e0cf0cecc384794871673b8c66cbd92f2722e0a8281f0c"
+}

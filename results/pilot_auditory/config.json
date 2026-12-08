@@ -1,0 +1,12 @@
+{
+  "seeds": [39],
+  "hidden": 24,
+  "update_fraction": 0.6,
+  "updates": 600,
+  "batch_size": 128,
+  "learning_rate": 0.003,
+  "clip_norm": 2.0,
+  "test_trials": 4096,
+  "violation_rate": 0.1,
+  "log_every": 50
+}

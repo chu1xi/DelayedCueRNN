@@ -1,0 +1,10 @@
+{
+  "anchor_gap": 8,
+  "state_gaps": [2, 4, 8, 12, 14],
+  "score_state_gaps": [2, 4, 12, 14],
+  "midpoint_triples": [[1, 3, 5], [5, 8, 11], [11, 13, 15]],
+  "calibration_stream": 41,
+  "test_stream": 42,
+  "calibration_trials": 2048,
+  "test_trials": 2048
+}

@@ -1,0 +1,10 @@
+* text=auto
+configs/*.json -text
+# Some verifiers hash the archived bytes, including their original line endings.
+data/** -text
+results/** -text
+docs/*protocol.md -text
+docs/*sensitivity.md -text
+*.npz -text
+*.npy -text
+*.pdf -text

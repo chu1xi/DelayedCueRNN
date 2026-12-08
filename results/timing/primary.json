@@ -1,0 +1,19 @@
+{
+  "n": 8,
+  "mean_reduction": 0.49810469170407434,
+  "positive": 8,
+  "bootstrap_seed": 20261130,
+  "bootstrap_resamples": 20000,
+  "sd_reduction": 0.139612943579086,
+  "percentile95": [
+    0.398037031473652,
+    0.574649114338814
+  ],
+  "ideal": 0.7071067811865475,
+  "heldout_gaps": [
+    2,
+    4,
+    12,
+    14
+  ]
+}

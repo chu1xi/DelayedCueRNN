@@ -1,0 +1,6 @@
+{
+  "trials_per_cell": 2048, "sham_directions": 64,
+  "quick_trials_per_cell": 128, "quick_sham_directions": 8,
+  "stimulus_stream": 941, "decision_noise_stream": 942, "direction_stream": 943,
+  "rank_rtol": 1e-7, "quantile": 0.95, "bootstrap_draws": 20000, "bootstrap_seed": 20261130
+}

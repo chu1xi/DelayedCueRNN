@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "consecutive_rare_within_block": 0,
+    "rare_in_first_eight": 43,
+    "unique_practice_trials": 464,
+    "unique_formal_trials": 11600,
+    "complete_people": 29,
+    "eligible_people": 28,
+    "eligible_formal_trials": 11200,
+    "eligible_rt_retained": 10852,
+    "first_eight_trials": 1120,
+    "history_retained_trials": 7650,
+    "observed_people": 29,
+    "duplicate_formal": 7,
+    "duplicate_practice": 1
+  },
+  "replication": {
+    "consecutive_rare_within_block": 0,
+    "rare_in_first_eight": 46,
+    "unique_practice_trials": 656,
+    "unique_formal_trials": 16400,
+    "complete_people": 41,
+    "eligible_people": 39,
+    "eligible_formal_trials": 15600,
+    "eligible_rt_retained": 15308,
+    "first_eight_trials": 1560,
+    "history_retained_trials": 10773,
+    "observed_people": 41,
+    "duplicate_formal": 0,
+    "duplicate_practice": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seeds": [401, 409, 419, 421, 431, 433, 439, 443],
+  "gaps": [5, 11],
+  "usual_probability": 0.8,
+  "pulses_per_phase": 6,
+  "hidden": 40,
+  "update_fraction": 0.6,
+  "updates": 3000,
+  "batch_size": 120,
+  "learning_rate": 0.003,
+  "clip_norm": 2.0,
+  "initial_loss_weight": 0.5,
+  "test_trials": 2048,
+  "perturb_sd": 0.35,
+  "log_every": 100,
+  "bootstrap_seed": 20261130,
+  "bootstrap_resamples": 20000
+}

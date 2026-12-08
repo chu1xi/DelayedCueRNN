@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.pem
+*.key
+/runs/
+/figures/
+*.aux
+*.log
+*.out
+*.blg
+*.synctex.gz

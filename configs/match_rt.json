@@ -1,0 +1,11 @@
+{
+  "seeds": [503, 509, 521, 523, 541, 547, 557, 563],
+  "gaps": [20, 44], "dt_ms": 50, "stim_steps": 3,
+  "hidden": 40, "update_fraction": 0.6, "batch": 80, "updates": 1600, "warmup": 300,
+  "post_train": 14, "post_test": 40, "sensory_noise": 0.75,
+  "learning_rate": 0.0025, "clip_norm": 2.0, "wait_loss": 0.20,
+  "cal_trials": 128, "test_trials": 512, "mean_trials": 512,
+  "bounds": [1.5, 2, 3, 4, 5, 6, 8, 10, 12],
+  "noises": [0.5, 0.8, 1.1, 1.4, 1.8, 2.2, 2.6, 3.0, 3.6],
+  "bootstrap_seed": 20261130, "bootstrap_draws": 20000
+}

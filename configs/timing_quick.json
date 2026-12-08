@@ -1,0 +1,21 @@
+{
+  "seeds": [271],
+  "hidden": 40,
+  "update_fraction": 0.6,
+  "pulses_per_phase": 6,
+  "training_gap": 8,
+  "variable_gaps": [1, 5, 11, 15],
+  "test_gaps": [1, 2, 4, 5, 8, 11, 12, 14, 15, 16, 24],
+  "heldout_gaps": [2, 4, 12, 14],
+  "updates": 800,
+  "batch_size": 96,
+  "learning_rate": 0.003,
+  "initial_loss_weight": 0.5,
+  "clip_norm": 2,
+  "test_trials": 256,
+  "calibration_trials": 512,
+  "ridge": 0.002,
+  "perturb_sd": 0.35,
+  "shams": 4,
+  "log_every": 100
+}

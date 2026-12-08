@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath}
+\input{fontnames.tex}
+\input{generated.tex}
+\input{timing-values.tex}
+\input{followup-values.tex}
+\input{behavior-values.tex}
+\input{match-rt-values.tex}
+\input{direction-values.tex}
+\input{replication-values.tex}
+\input{component-values.tex}
+\input{strategy-values.tex}
+
+% XeTeX primitives keep CJK font selection and PDF inclusion portable across
+% XeLaTeX and Tectonic. The build script stages user-supplied fonts temporarily.
+\font\CBody="[\ChineseRegular]" at 10.4pt
+\font\CSmall="[\ChineseRegular]" at 9pt
+\font\CStrong="[\ChineseBold]" at 10.4pt
+\font\CHead="[\ChineseBold]" at 16pt
+\font\CTitle="[\ChineseBold]" at 24pt
+\font\CLabel="[\ChineseBold]" at 9pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\tracinglostchars=2
+\DeclareMathSizes{10.95}{10}{7}{5}
+\setlength{\oddsidemargin}{-.09in}
+\setlength{\evensidemargin}{-.09in}
+\setlength{\topmargin}{-.48in}
+\setlength{\headheight}{17pt}
+\setlength{\headsep}{19pt}
+\setlength{\textwidth}{6.48in}
+\setlength{\textheight}{9.5in}
+\setlength{\footskip}{27pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\bodytext}{\CBody\baselineskip=16.3pt\relax}
+\newcommand{\smalltext}{\CSmall\baselineskip=13pt\relax}
+\newcommand{\boldc}[1]{{\CStrong #1}}
+\newcommand{\inkTeal}[1]{\special{color push rgb 0 .39 .42}#1\special{color pop}}
+\newcommand{\muted}[1]{\special{color push rgb .30 .38 .43}#1\special{color pop}}
+\newcommand{\hair}{\noindent\muted{\rule{\linewidth}{.45pt}}\par}
+\newcommand{\head}[1]{\par\vspace{2pt}{\CHead #1\par}\nobreak\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\vspace{4pt}{\inkTeal{\CStrong #1}\par}\nobreak}
+\newcommand{\fig}[2]{\par\noindent\XeTeXpdffile "#1" width #2\relax\par}
+\newcommand{\capline}[2]{\par{\smalltext\muted{{\CLabel #1}\quad #2}\par}\vspace{2pt}}
+\newcommand{\href}[2]{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >> >>}\inkTeal{#2}\special{pdf:eann}}
+\makeatletter
+\def\ps@project{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\CLabel\inkTeal{系统与计算神经科学}\hfil
+  \CSmall 循环神经网络研究报告}\vskip4pt\hrule height .35pt}}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\vbox{\hrule height .35pt\vskip4pt\hbox to\textwidth{%
+  \CSmall 提示时机与旧证据的选择性调用\hfil\thepage}}}
+  \let\@evenfoot\@oddfoot}
+\renewenvironment{thebibliography}[1]{%
+  \subhead{参考文献}\smalltext\baselineskip=11.3pt\relax
+  \list{\@biblabel{\theenumiv}}{\settowidth\labelwidth{\@biblabel{#1}}%
+    \leftmargin\labelwidth\advance\leftmargin\labelsep
+    \itemsep=1pt\parsep=0pt\topsep=2pt\partopsep=0pt\usecounter{enumiv}%
+    \let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy}{\endlist}
+\makeatother
+
+\begin{document}
+\pagestyle{project}
+\bodytext
+{\CTitle 提示时机与旧证据的选择性调用\par}
+\vspace{2pt}
+{\smalltext 双阶段证据积累中的记忆、规则与选择\par}
+{\smalltext\raggedleft 2026 年 12 月\par}
+\hair
+
+\subhead{研究问题}
+第一次判断只用运动方向，第二次才得知先前的颜色也可能重要。提示提早或推迟时，网络还能记得那段颜色，并给它应有的权重吗？对同一批刺激，先从提示前活动解码旧证据，再分别改变早段和后段输入，观察它们如何影响网络自己的决定。
+
+\fig{figures/task.pdf}{\linewidth}
+\capline{图 1}{示意图以第一阶段选择通道 A、第二阶段切换到 B 为例。两条规则接收相同的后段 B，区别只在前段选 A 还是 B。运动与颜色便于理解任务，模拟中实际使用两条独立的数值流。}
+
+\subhead{记得的证据，能否按规则用对？}
+在四个未练时点分别解码，固定组旧证据的 \mbox{\(R^2=\FixedDecode{}\)}。原网络在同一批回溯试次中只答对 \StFixAcc{}\,\%。回溯所需早段证据的输出权重为 \StFixOther{}，后段为 \StFixLate{}，理想值均为 \(1/\sqrt2\)。两条规则要求相反答案时，固定组仍有 \StFixConflict{}\,\% 按回溯规则答对，排除了每次沿用前瞻规则的解释。
+
+训练时平均都等 8 步，可变组回溯答对 \StVarAcc{}\,\%。当两组离最近的训练时点都为两至三步，可变组仍答对 \FollowVarAcc{}\,\%，两侧单时长网络平均为 \FollowSpecAcc{}\,\%。将固定组提示前的平均活动移到熟悉时点的水平，准确率从 \FollowNativeAcc{}\,\% 升至 \FollowMeanAcc{}\,\%，输出偏移缩小。所需旧证据的权重恢复幅度仍不确定。
+
+\subhead{延伸研究\quad 人类反应时给出什么约束？}
+图形匹配任务中，\MatchRep{} 名留出参与者在少见时机慢 \MatchHuman{} 毫秒，网络预测慢 \MatchNative{} 毫秒。相对零时机差基线，逐人误差只减少 \MatchGain{} 毫秒，95\% 区间 \MatchGainCI{}。拉平图形对比空间内的时距差，两批网络的时机代价分别下降 \CompOrigSpan{}、\CompRepSpan{} 毫秒。针对空间外分量的预设随机对照检验，两批均未通过。
+
+\clearpage\bodytext
+\head{任务、模型与可比较的干预}
+在每段的六个时间步中，通道 A、B 各提供独立标准正态脉冲。把第一段的两路和除以 \(\sqrt{6}\) 记为 \(u_A,u_B\)，第二段同理得到 \(v_A,v_B\)。初始情境 \(c_1\)、后段情境 \(c_2\) 和后段规则独立、等概率采样。第一判断的连续目标为 \(u_{c_1}\)。第二判断的目标为
+\[
+ y_{\rm pro}=(u_{c_1}+v_{c_2})/\sqrt{2},
+ \qquad y_{\rm retro}=(u_{c_2}+v_{c_2})/\sqrt{2}.
+\]
+选择由连续输出的正负决定。训练时 \(c_1\ne c_2\) 且为回溯的概率为四分之一。称另一通道为“旧无关”，指它对第一判断无关；它在整项任务中有明确的保留价值。
+
+\subhead{群体率模型}
+五个输入包含两条脉冲、两个分段情境信号和一条晚规则信号。空白期输入为零。40 个率单元的状态从零开始，按
+\[
+ h_t=(1-\alpha)h_{t-1}+\alpha\tanh(x_tW_x+h_{t-1}W_h+b),
+ \qquad \hat y_t=h_tw+b_y,\quad \alpha=0.6
+\]
+更新。双判断模型有 1,881 个参数，用时间反向传播与 Adam 学习。每步用 128 个新试次（第 10 页用 120 个），学习率 0.003，全局梯度范数上限 2。损失为 \(0.5\,{\rm MSE}_{\rm first}+{\rm MSE}_{\rm final}\)。双判断模型各训练 3,000 次更新。第 11 页的图形匹配模型另行训练。
+
+\subhead{两种互相校验的干预}
+\boldc{改变刺激。} 将前段旧无关通道的六个脉冲都加上或减去 \(0.35/\sqrt{6}\)，恰好把它的标准化累计量改变 \(\pm0.35\)。分别重新运行，后段刺激完全匹配。对每条规则，以两个最终输出之差除以 0.70 得斜率 \(S\)。回溯减前瞻为 \(D_{\rm input}\)。切换情境时两条规则的理想斜率为 \(1/\sqrt{2}\) 和 0，因此理想规则差 \(D^*=0.7071\)。
+
+\boldc{改变状态。} 在独立样本上，按初始情境拟合岭回归，同时解码两条前段累计量，岭系数 0.002。以 \(B\) 表示两列解码权重，最小范数方向 \(p_j=B(B^\top B)^{-1}e_j\) 使 \(B^\top p_j=e_j\)。对同一状态施加 \(\pm0.35p_j\)，固定另一探针的即时读数，再传播得到 \(D_{\rm state}\)。两种编辑作用于不同位置，其数值大小可以不同。随机对照从两个探针共同的零空间抽取 8 条等范数方向；先取单试次、单方向规则差绝对值，再平均。
+
+\subhead{与已有任务的关系}
+Mante 等研究情境选择性积累，Kang 等研究双判断中证据的获取与纳入，Gresch 等在人类任务中操控注意的内外切换。\cite{mante2013,kang2021,gresch2024} Panichello 和 Buschman 在猕猴选择一个已记住的颜色后，观察到前额叶中该项目的群体表征转入与行为相关的子空间。\cite{panichello2021} 本任务测量首次判断后的两条规则如何改变旧证据的行为权重。
+
+\clearpage\bodytext
+\head{实验一\quad 旧证据保留后，能否按规则调用？}
+两组配对网络训练空白均为 1 步。全输入网络看到两条流，早期遮蔽网络仅在前段缺失当时无关的一条。其余结构、初始化、训练试次和监督匹配。切换后的回溯选择中，遮蔽模型缺失一项独立高斯证据，最优策略采用另一项的符号。两变量的符号几何给出 75\% 的准确率上限（同方差独立两项的和与其中一项相关为 \(1/\sqrt 2\)）。
+
+\fig{figures/mechanism.pdf}{\linewidth}
+\capline{图 2}{归档实验的 8 对训练种子，每种子每条件 2,048 个留出试次。A 在前段刚结束时改变网络状态。旧无关编辑主要改变回溯规则，旧相关编辑主要改变前瞻规则。B 将定向规则差与等范数随机编辑、情境保持对照比较。误差线为种子间标准差。}
+
+短空白、切换回溯时，全输入／早期遮蔽准确率为 \FullRetro{}／\GatedRetro{}。前段末的旧无关定向规则差为 \MainD{}，旧相关方向给出 \MainRelevantD{}。感官信息缺失可解释遮蔽的行为上限；两条状态编辑呈相反的规则效应，进一步支持网络按提示选择旧证据。
+
+\subhead{在提示到来的当刻重新检查}
+冻结这 8 个全输入网络，复用原测试刺激。分别在空白结束时重新拟合探针并编辑状态。外部辅助读出先从状态估计旧证据，再按已知规则加入真实后段累计量，可测量隐藏状态为一个额外训练的观察者提供了多少信息。
+
+\begin{center}\smalltext
+\begin{tabular}{r r r r r r r}
+\hline
+步数 & 旧无关 \(R^2\) & 输入 \(D\) & 状态 \(S_{\rm pro}\) & 状态 \(S_{\rm retro}\) & 原生（\%） & 辅助（\%）\\
+\hline
+\RefRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 1}{各数为 8 种子均值。状态两列是同一旧无关方向分别对前瞻、回溯输出产生的斜率；选择准确率均为切换回溯。16 步时两种规则仍受旧证据影响，规则间差异趋近于零。}
+
+\clearpage\bodytext
+\head{实验二\quad 对未训练提示时点的泛化}
+新训练 \SeedPairs{} 对网络，每对共享初始权重、前后段脉冲、情境与规则。固定组统一等 8 步，可变组每四个更新将 1、5、11、15 步各用一次并随机排序。两组累积的空白步数、样本数和更新数相同。在两组均未练过的 \(G=\{2,4,12,14\}\) 步上，以输入扰动定义唯一主指标
+\[
+ E=\tfrac14\sum_{g\in G}|D_{\rm input}(g)-1/\sqrt{2}|,
+ \qquad \Delta E=E_{\rm fixed}-E_{\rm variable}.
+\]
+先在同一试次比较两规则，再在每个种子内对四个时长等权平均。正的 \(\Delta E\) 表示可变训练更接近理想选择性。
+
+\fig{figures/timing_effect.pdf}{\linewidth}
+\capline{图 3}{A 为切换条件下的旧无关输入规则差，水平虚线为理想值。B 每条细线配对同一种子，误差线为种子间标准差。中间点汇总四台各自只练相邻时长的网络。每种子每条件有 \TrialTiming{} 个配对测试试次，另用 \CalTiming{} 个试次校准状态探针。}
+
+\subhead{主比较与相邻时长对照}
+主留出时点的 \(E\) 为固定组 \FixedError{}、可变组 \MixedError{}。平均配对差 \MainDifference{}，种子配对自助法 95\% 区间 \MainInterval{}；\MainPositive{} 个种子的方向为正。原生回溯准确率平均提高 \GainAccuracy{} 个百分点。在固定组熟悉的 8 步上，固定／可变组的回溯准确率为 \FixCenterAcc{}\,\%／\VarCenterAcc{}\,\%，固定组能在其训练时点完成任务。
+
+可变组在主测试中总见过相邻的训练时长。补充对照为每个测试时长指定一台只练相邻时长的网络，训练／测试依次为 \(1/2,\;5/4,\;11/12,\;15/14\)。所有指定均在训练专门网络前确定。其 \(E\) 为 \LocalError{}，相对可变组的配对差为 \LocalDifference{}，95\% 区间 \LocalInterval{}。在这个分辨率下未见可变组有额外的权重优势。四台专门网络合计需要四套权重，各自在其单一时长上训练 3,000 次。
+
+\clearpage\bodytext
+\head{信息可读取时，决策仍可能失去选择性}
+\fig{figures/timing_readout.pdf}{\linewidth}
+\capline{图 4}{在相同测试试次上比较网络本身的选择和辅助读出。辅助读出有带标签的独立校准样本、已知规则以及真实后段累计量。图中差距衡量该诊断在给定这些额外信息后的表现，不能单独定位受损的网络环节。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r}
+\hline
+四个主留出时点，种子内平均 & 固定 8 步 & 可变时长\\
+\hline
+提示前旧无关累计量的留出 \(R^2\) & \FixedDecode & \MixedDecode\\
+旧无关状态编辑，切换 \(D_{\rm state}\) & \FixedState & \MixedState\\
+旧相关状态编辑，切换 \(D_{\rm state}\) & \FixedRelevant & \MixedRelevant\\
+旧无关状态编辑，保持 \(D_{\rm state}\) & \FixedStay & \MixedStay\\
+随机方向，切换 \(\langle |D|\rangle\) & \FixedSham & \MixedSham\\
+辅助读出回溯准确率（\%） & \FixedAssisted & \MixedAssisted\\
+\hline
+\end{tabular}
+\end{center}
+\capline{表 2}{均值与种子间样本标准差。每个测试时长独立校准探针。状态编辑保持另一条探针的即时读数，仍可能改变其他隐藏变量。输入扰动沿原任务从感官端传播，提供独立的行为校验。}
+
+固定组中的旧无关证据仍可用每个时点各自拟合的探针读出。原生输出对两条规则的区分却较小。可变组的两种定向状态编辑给出相反的规则效应。专门组的回溯准确率为 \LocalAccuracy{}\,\%。第 8 页用早段两路、后段一路的权重与规则冲突试次，解释固定组的选择错误。
+
+\subhead{时长边界和可检验的预测}
+24 步超过两组的训练范围。固定／可变组的 \(D_{\rm input}\) 为 \FixFarD{}／\VarFarD{}，回溯准确率分别为 \FixFarAcc{}\,\%／\VarFarAcc{}\,\%。在人类或动物的对应任务中，可轻微增强早段旧无关特征，测它对两规则选择的不同影响。同时可用独立试次估计熟悉与陌生时点的群体均值差。在相同初始情境和时长内，控制前后段证据强度，检验朝熟悉均值方向的自然波动能否预测正确选择。神经记录中的这一关联预测和第 7 页的模型干预可以分别检验。
+
+\clearpage\bodytext
+\head{后续检验一\quad 离训练时点同样远，还能泛化吗？}
+一步相邻对照显示，最近的练习经验足以支持局部调用。相距两至三步会怎样？使用原来的可变网络和四台单时长网络的冻结权重，在三个中点比较。以 8 步为例，可变网络练过 5 和 11 步，两个单时长网络分别只练其中一个。三者最近距离都为 3 步。每个种子使用 \FollowTestN{} 个全新的测试试次。
+
+\fig{figures/midpoints.pdf}{\linewidth}
+\capline{图 5}{A 分别计算两侧单时长网络的权重误差，再对两者等权平均，与同一批刺激上的可变组比较。B 连接同一种子的两组回溯准确率。点为种子均值，误差线为种子间标准差。}
+
+\begin{center}\smalltext
+\begin{tabular}{r c r r r r}
+\hline
+测试时点 & 两侧训练时点 & 最近距离 & 左侧 \(E_g\) & 右侧 \(E_g\) & 可变 \(E_g\)\\
+\hline
+\FollowMidRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 3}{\(E_g\) 是单个时点的旧无关输入规则差距理想值的绝对误差。左、右两列分别是只练较短、较长时点的网络。固定 8 步主实验网络不参加这项中点比较。}
+
+跨中点的平均误差为单时长组 \FollowSpecE{}、可变组 \FollowVarE{}。按种子配对的误差差为 \FollowMid{}，95\% 区间 \FollowMidCI{}，\FollowMidPos{} 对方向为正。回溯准确率分别为 \FollowSpecAcc{}\,\% 与 \FollowVarAcc{}\,\%。在这些中点，仅靠最近训练距离不足以解释组间差异。可变组练过中点两侧，仍与单时长组具有不同的训练覆盖和各时点的练习次数。
+
+\subhead{如何解释这次比较}
+测试点 3、13 是新增时点。可变网络在 8 步上的表现已有过描述，新的中点比较及主要误差差值在本轮计算前写定。新试次没有参与训练或此前评估，两次研究共用同一批训练实例。
+
+\clearpage\bodytext
+\head{后续检验二\quad 提示前的平均活动影响选择吗？}
+对固定组按初始通道，用 \FollowCalN{} 个独立校准试次估计每个时点的群体均值 \(\mu_g\)。将原状态写为 \(h_g=\mu_g+d_g\)。把 \(\mu_g\) 换成 \(\mu_8\) 可保留本试次偏差 \(d_g\)，无需知道它的正确答案。随后把真实的后段脉冲和晚规则交给原网络。另用同一刺激在 8 步的反事实状态，分别替换偏差或两个分量。
+
+\fig{figures/state_components.pdf}{.95\linewidth}
+\capline{图 6}{A 在迟到提示前移动平均活动，原生回溯准确率在四个陌生时点均有提高。B 同一操作对旧证据权重误差的影响随训练种子而变。规则差来自对真实早段输入的正负扰动。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r r}
+\hline
+送入网络的提示前状态 & 前瞻准确率（\%） & 回溯准确率（\%） & 旧证据误差 \(E\)\\
+\hline
+\FollowStateRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 4}{8 个固定组种子，在 2、4、12、14 步等权平均。前六行按本轮方案计算。发现反向平移越界比例为 \FollowReverseOutside{}\,\%（正向 \FollowMeanOutside{}\,\%）后追加最后一行。限幅将各单元限制在 \([-1,1]\)。}
+
+仅换均值使固定组回溯准确率提高 \FollowGain{} 个百分点，配对 95\% 区间 \FollowGainCI{}，\FollowGainPos{} 对同向。旧证据权重误差改善 \FollowGainE{}，区间 \FollowGainECI{}，\FollowGainEPos{} 对为正。可变组同一平移的回溯准确率从 \FollowVarNative{}\,\% 变为 \FollowVarMean{}\,\%。
+
+同时换两个分量的回溯增益比两个单独增益之和多 \FollowExtra{} 个百分点。这个非加性包含后段动力学和选择阈值的影响。完整替换使用同一试次的 8 步轨迹。
+
+\subhead{平移改善了哪一种误差？}
+对同一批原状态和平移试次，按早段原选、早段待调用、后段新证据拟合连续输出（方法见下页）。按初始物理通道分别取回归截距的绝对值，固定组从 \StBiasBefore{} 降至 \StBiasAfter{}。回溯所需旧证据的权重只增加 \StMoveOld{}，配对 95\% 区间 \StMoveOldCI{}。两条规则要求相反答案时，回溯答对率增加 \StMoveConflict{} 个百分点，区间 \StMoveConflictCI{}。这种干预伴随输出偏移缩小，各误差来源对准确率增益的份额仍待区分。
+
+\clearpage\bodytext
+\head{固定组回溯时，哪一路证据的权重过低？}
+设 \(U\) 为早段原选证据，\(V\) 为早段后来需要的证据，\(W\) 为后段证据。三项独立标准正态。切换后，前瞻看 \(U+W\) 的符号，回溯看 \(V+W\) 的符号。两目标的相关为 \(1/2\)，\(W\) 与回溯目标的相关为 \(1/\sqrt2\)。由同号概率 \(1/2+\arcsin(\rho)/\pi\)，总用前瞻可答对回溯题的 \(2/3\)，只用后段可答对 \(3/4\)。
+
+在原主实验的 \StStimuli{} 份独立刺激中，有 \StConflictN{} 份使两条规则要求相反答案。每份在两条规则和各时点重用。按种子、时点、规则和初始物理通道分别拟合原生连续输出 \(\hat y=b+\beta_U U+\beta_V V+\beta_W W+\epsilon\)，等权平均通道，再平均四个留出时点和训练种子。这是对已知总体结果的事后检验。
+
+\fig{figures/strategy.pdf}{.94\linewidth}
+\capline{图 7}{A 为四个留出时点的回溯输出权重，短虚线是理想值。B 只看两规则答案相反的试次，按实际试次数评分。8 步是固定组练过的参照时点。误差线为按完整种子重抽的 95\% 区间。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r r r}
+\hline
+策略或网络 & 回溯全体 & 两规则一致 & 两规则冲突 & 冲突试次两种提示都对\\
+\hline
+\StRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 5}{单位为百分比。前三列均评价回溯提示。末列对同一冲突刺激分别给两种提示，要求两次都答对。每个种子、时点内用该格实际的一致与冲突比例即可还原总正确率。}
+
+固定组回溯的三路权重依次为 \StFixFirst{}、\StFixOther{}、\StFixLate{}，理想值为 0、0.707、0.707。所需旧证据在熟悉的 8 步权重为 \StAnchorOther{}。在留出时点，可变组给它的权重为 \StVarOther{}，比固定组高 \StDiff{}，配对区间 \StDiffCI{}，\StDiffPos{}/\StSeeds{} 个种子同向。实际增减各路输入 0.35 个标准差，固定组所需旧证据与后段证据的斜率为 \StOtherPert{}、\StLatePert{}。固定组仍会响应晚规则，却给应调用的旧证据过低的权重。输出偏移及网络间差异也影响具体试次。
+
+\clearpage\bodytext
+\head{延伸研究\quad 人在常见时机作答更好吗？}
+前八页检验同一网络如何按晚规则使用旧证据。接下来的图形匹配任务保留了时机操控，让两批公开的人类按键记录检验有关正确率和反应时的预测。
+Zhou 等让参与者记住一个圆或星，再判断第二个图形是否相同。一种首图预示通常等 1 秒，另一种预示通常等 2.2 秒，概率各为 80\%，剩下 20\% 等另一时长。因而可以只看实际等了 1 秒的试次，比较这个时机对首个图形而言是常见还是少见，再在 2.2 秒内做同样比较。\cite{zhou2023}
+
+\fig{figures/human_timing.pdf}{.96\linewidth}
+\capline{图 8}{左图分解两种实际时长的准确率差，每人内部给匹配和非匹配等权。右图比较答对时的反应时，先取每人每条件的中位数，再对长短时距等权。点和线分别表示参与者均值与按整人重抽的 95\% 区间。两图的正值均表示常见时机有利。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r r r l}
+\hline
+样本 & 人数 & 保留试次 & 常见（\%） & 少见（\%） & 差值及 95\% 区间（百分点）\\
+\hline
+初始 & \BridgeInitialN & \BridgeInitialTrials & \BridgeInitialUsual & \BridgeInitialRare & \BridgeInitialGain{} \BridgeInitialGainCI\\
+复现 & \BridgeReplicationN & \BridgeReplicationTrials & \BridgeReplicationUsual & \BridgeReplicationRare & \BridgeReplicationGain{} \BridgeReplicationGainCI\\
+\hline
+\end{tabular}
+\end{center}
+\capline{表 6}{本地从公开按键记录重算。剔除练习后，初始与复现分别有 29、41 名完整参与者。主分析要求正式正确率至少 70\%，按反应时筛选后每个时距与常见性格保留至少一半试次。区间均重抽 20,000 次。}
+
+两组在常见时机答对时分别快 \BridgeInitialRT{} 和 \BridgeReplicationRT{} 毫秒，95\% 区间分别为 \BridgeInitialRTCI{}、\BridgeReplicationRTCI{}。准确率结论更依赖样本和筛选。若纳入所有完成者及其全部正式作答，两组差值为 \BridgeInitialAll{}、\BridgeReplicationAll{} 个百分点，两个区间都跨零。仅保留块内第 9 次起且前一次常见的试次，两组为 \BridgeInitialHistory{}、\BridgeReplicationHistory{}，复现组区间仍跨零。
+
+“少见”按首个图形出现时的概率定义。由于只有两个时点，若短时点过后仍未呈现第二幅图，长时点就已确定。长时距的差异也可能反映此前的期待及其更新，按键时间还包含动作准备成分。
+
+由作者另发的个体汇总表重算同一指标，初始 \BridgeInitialAuthorsN{} 人为 \BridgeInitialAuthors{}、复现 \BridgeReplicationAuthorsN{} 人为 \BridgeReplicationAuthors{} 个百分点。初始组比本地主分析少一人，汇总表无法逐人对应。原研究已经发表，这里报告独立计算的口径及其边界。
+
+\clearpage\bodytext
+\head{模型比较\quad 两种时点都练过，只改变出现概率}
+原来固定组只练 8 步，在 2、4、12、14 步上明显出错。人类实验中的短、长时点都很熟悉。为接近这一条件，沿用原双阶段任务，训练 \BridgeModelN{} 对新网络。同一种子内，一个网络的初始通道 A 通常等 5 步、B 通常等 11 步，另一网络交换映射。每种通道每批 60 个试次中 48 个常见、12 个少见。两网络共享初始参数、刺激和目标，两种实际时长的总练习次数相同。
+
+\fig{figures/human_model_accuracy.pdf}{\linewidth}
+\capline{图 9}{三行均为实际等待时长固定后，常见时机相对少见时机的正确率差。两个人类样本独立估计。网络一行在同一组切换回溯测试输入上比较两种相反的训练映射。误差线在各自样本内按参与者或种子对重抽。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r l}
+\hline
+切换后的模型结果 & 常见 & 少见 & 有利差值及 95\% 区间\\
+\hline
+回溯准确率（\%） & \BridgeModelUsual & \BridgeModelRare & \BridgeModelGain{} \BridgeModelGainCI{} 个百分点\\
+旧证据规则权重误差 \(E\) & \BridgeErrorUsual & \BridgeErrorRare & \BridgeModelError{} \BridgeModelErrorCI\\
+\hline
+\end{tabular}
+\end{center}
+\capline{表 7}{准确率取常见减少见。由于误差 \(E\) 越小越接近理想，误差差值取少见减常见。每种子 2,048 个新基准刺激，分别在两规则、两时长和两映射下评估。每种子内对初始通道和实际时长四格等权。}
+
+主要指标回溯准确率有 \BridgeModelPositive{} 对种子为正、\BridgeModelZero{} 对持平，平均差的区间跨零。次要指标中，前瞻准确率提高 \BridgeModelPro{} 个百分点，区间 \BridgeModelProCI{}。输入扰动测得的旧证据权重误差有所下降。两种时机下回溯正确率均超过 95\%，留下的准确率提升空间有限。
+
+\subhead{共同的操控和解释边界}
+两种任务都让早期线索预示稍后的事件时机。人类判断图形是否匹配，双判断网络按晚规则选择证据，5／11 步只匹配人类长短时距之比。三个主要点估计方向相同，但人类复现组和双判断网络的区间均覆盖零。为了直接比较反应速度，第 11 页改用人类的匹配规则和可自行决定作答时刻的读出。
+
+\clearpage\bodytext
+\head{同任务检验\quad 让网络也做图形匹配并自行作答}
+和人一样，新网络看到一个符号，等待 1 或 2.2 秒，再判断第二个符号是否与第一个相同。两个符号各呈现 150 毫秒。每个新种子训练三台 40 单元率网络，两台分别学习首图 A 或 B 通常预示短等待，第三台的时长与首图独立。每次输入编码图形及呈现阶段，常见性和反应时均未作为训练标签。每个网络训练 1,600 次更新，前 300 次逐步延长等待。\cite{zhou2023}
+
+\subhead{网络怎样给出一个反应时}
+从探测开始，以 50 毫秒为一步，将网络的瞬时输出 \(y_t\) 和独立噪声 \(\sigma\epsilon_t\) 累加。首次越过正阈值 \(b\) 或负阈值 \(-b\) 决定匹配或不匹配，步内线性插值给出越阈时刻。再加共同的非决策时间 \(t_0\) 得到总反应时。这个时长概括未建模的编码和动作过程。\cite{ratcliff2004}
+
+\fig{figures/match_rt_prediction.pdf}{.96\linewidth}
+\capline{图 10}{A 为首个种子、首个测试样本的两条实际轨迹。虚线是选择阈值，横轴显示从探测开始累积的时间。B 为 39 人的条件差均值及 95\% 区间，空心点为未用复现组调节的网络预测。正值表示少见时机反应更慢。}
+
+用初始组 \MatchInit{} 人的八格平均准确率、正确反应时中位数和四分位距选择统一参数，得 \(b=\MatchBound\)、\(\sigma=\MatchNoise\)、\(t_0=\MatchTzero\) 毫秒。随后锁定所有预测，在复现组 \MatchRep{} 人上评分。上一版已看过两组总体效应，本轮提前写定四格指标与对照。测试中 \MatchDeadline{}\,\% 的模拟试次达到两秒累积上限。
+
+先在每人每个“实际时距、图形匹配性、常见性”组合取正确 RT 中位数，再对四个时距与匹配性组合等权。复现组少见时机的平均代价为 \MatchHuman{} 毫秒，95\% 区间 \MatchHumanCI{}。网络为 \MatchNative{} 毫秒，按种子的区间 \MatchNativeCI{}。第 9 页先合并匹配类型再取中位数，得 \BridgeReplicationRT{} 毫秒。两种口径对中位数的计算顺序不同。
+
+\clearpage\bodytext
+\head{样本外预测与探测前状态的干预}
+对复现组每个人，计算四个条件的反应时差预测误差绝对值，再取平均（MAE）。将模型误差与四个差均设为零的基线逐人配对。正的误差改善表示模型更准。
+
+\begin{center}\smalltext
+\begin{tabular}{l r r r}
+\hline
+条件差的预测来源 & 平均代价 & 逐人四格 MAE & 四个群体均值的 RMSE\\
+\hline
+\MatchModels
+\hline
+\end{tabular}
+\end{center}
+\capline{表 8}{单位均为毫秒。一个共同代价和四格直接外推取自初始人群。扩展网络用初始组估计一个额外的非决策时间差（\MatchOffset{} 毫秒）。50/50 网络对两种假定映射等权，固定物理条件下的常见性差按构造为零。}
+
+\fig{figures/match_rt_validation.pdf}{.94\linewidth}
+\capline{图 11}{A 对同一批人配对比较预测误差，区间按完整参与者重抽。B 在少见试次上，将探测前的均值移向同一首图的常见时点或沿相反方向移动。速度差只比较干预前后均答对的同一试次，细线连接同一种子。}
+
+原生网络比零差基线的逐人误差少 \MatchGain{} 毫秒，95\% 区间 \MatchGainCI{}。加入额外时间差后，相对单参数行为基线的改善为 \MatchVsConstant{} 毫秒，区间 \MatchVsConstantCI{}。两项区间都跨零。网络八格平均准确率 \MatchNativeAcc{}\,\%、平均中位 RT \MatchNativeRT{} 毫秒，复现组分别为 \MatchHAcc{}\,\% 和 \MatchHRT{} 毫秒。整体答对比例接近，跨组绝对速度仍有偏差。
+
+少见时点正向平移后，共同答对试次快 \MatchToward{} 毫秒，按种子区间 \MatchTowardCI{}。反向操作的同口径改善为 \MatchAway{} 毫秒，区间 \MatchAwayCI{}。正向正确率提高 \MatchTowardAcc{} 个百分点，双正确比例为 \MatchTowardJoint{}\,\%。追加限幅后，两种方向的速度改善分别为 \MatchClippedToward{}、\MatchClippedAway{} 毫秒。同时重抽参与者和种子，主要预测误差改善区间为 \MatchCrossedCI{}。这些干预提供模型内的因果证据。人类反应时还包括感官和动作准备等过程。
+
+\clearpage\bodytext
+\head{把活动往别处推同样远，速度也会变吗？}
+第 12 页的正反向操作已知会改变网络速度。这里固定权重和决策参数，在新试次上比较同等长度的向量。每个网络按首图得到一个时间方向，即常见减去少见时点的平均活动。先生成 \DirAxes{} 条与它正交的随机轴，再生成 \DirAxes{} 条保留它在即时输出权重上投影的随机轴。后者产生相同的即时线性输出变化，随后由网络自身决定证据如何演化。
+
+每个物理条件各用 \DirTrials{} 条新试次。在原状态、正推和反推均答对的试次中，定义方向效应为“反推反应时减正推反应时”的一半。时间方向固定正负号。对照可在每种首图与映射内选更有利的符号。对每个种子，两类随机轴各取第 95 百分位，再取较大者作为随机参照。
+
+\fig{figures/directions.pdf}{.94\linewidth}
+\capline{图 12}{A 细线连接同一种子的时间方向和随机参照。B 三组点是以种子配对的效应差及 95\% 区间。图形身份方向由同一时点两种首图的活动差得到。50/50 网络按自身两个时点定义方向，长度配到同种子 80/20 网络。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r l r r}
+\hline
+分析口径 & 时间方向 & 随机参照 & 配对差及 95\% 区间 & 正差种子 & 单侧 \(p\)\\
+\hline
+\DirRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 9}{效应单位为毫秒，按 \DirSeeds{} 个种子重抽区间并进行精确符号检验。首行为主要检验，时间方向三条件共同正确率为 \DirJoint{}\,\%。限幅将活动约束到 \([-1,1]\)，各方向的实际长度会随之变化。}
+
+\DirRule{} 限幅或纳入错误试次后，均值仍偏向时间方向，种子间的一致性减弱。图形身份方向效应为 \DirCue{} 毫秒，时间减身份为 \DirCueDiff{}，区间 \DirCueCI{}。50/50 网络的等长时间方向为 \DirNeutral{} 毫秒，80/20 减 50/50 为 \DirTrainDiff{}，区间 \DirTrainCI{}。概率训练增强了这项模型效应。图形记忆方向也能改变速度。
+
+\clearpage\bodytext
+\head{换一批从未分析过的网络，效应能重复吗？}
+第 13 页复用了在早先实验中已知会受正反向干预影响的网络。得到该页结果后，再固定重复方案并从头训练 \RepCount{} 组共 \RepNetCount{} 台网络。新种子取大于 1,000 的前八个素数。结构、训练时长分布、更新次数和检验规则全部沿用。初始化、训练试次、群体均值、随机轴及测试试次均随新种子重新生成。
+
+原组在初始人群上校准的决策阈值、决策噪声和非决策时间直接用于新组。没有用新网络重新选阈值，也没有新增人类参与者。每个种子仍将时间方向与两类等长随机轴较强的第 95 百分位作配对比较。
+
+\fig{figures/direction_replication.pdf}{.94\linewidth}
+\capline{图 13}{左侧比较原组和新组在主要指标上的逐种子差值，大点及误差线为组均值和 95\% 区间。右侧比较时间方向减图形身份方向、80/20 减等长 50/50。两批网络分别估计，不配对两批中的种子。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r l r r}
+\hline
+训练组 & 时间方向 & 随机参照 & 配对差及 95\% 区间 & 正差种子 & 单侧 \(p\)\\
+\hline
+\RepRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 10}{效应单位为毫秒。两组各自独立重抽训练种子。主要判据要求配对区间下界大于零，且单侧精确符号检验 \(p\leq0.05\)。新组种子为 \RepSeeds{}。}
+
+\RepVerdict{} 新组中，时间方向的三条件共同正确率为 \RepJoint{}\,\%。限幅后的差为 \RepClip{} 毫秒 \RepClipCI{}，\RepClipN{}/\RepCount{} 个种子为正（\(p=\RepClipP{}\)）。纳入全部试次时为 \RepAll{} 毫秒 \RepAllCI{}，\RepAllN{}/\RepCount{} 个种子为正（\(p=\RepAllP{}\)）。重复是否成功按原定的等长、共同正确主比较判定。
+
+新组时间减图形身份方向为 \RepContent{} 毫秒，区间 \RepContentCI{}。80/20 减等长 50/50 为 \RepTraining{} 毫秒，区间 \RepTrainingCI{}。这些比较检验同一架构在独立训练下的机制，跨架构推广和人脑机制仍需其他证据。
+
+\clearpage\bodytext
+\head{拉平哪部分活动，会改变少见时机的延迟？}
+第 13、14 页说明，推时间方向或图形方向都能改变速度。Kobak 等从群体活动中分离任务变量及其交互。\cite{kobak2016} 这里用四个校准均值指定干预，直接检验网络原本的“少见减常见”反应时差。取短、长时点的两个首图均值对比，让它们张成图形对比空间。把每种首图的长减短活动差拆为空间内和与其正交的分量。空间外的分量在两种首图间相同。
+
+对选定分量，短时点加一半，长时点减一半，将两个条件的均值移向中点。每个试次的偏差与后续输入保留。每个物理条件另生成 \CompTrials{} 个试次。成本先在物理格内取正确反应时中位数，再等权算少见减常见。每套随机对照在图形空间外保持与真实分量相同的长度及即时输出投影。
+
+\fig{figures/components.pdf}{.94\linewidth}
+\capline{图 14}{A 比较原状态、只拉平空间外分量、只拉平空间内分量及拉平两者后剩余的成本。B 为主要比较，先求拉平空间外分量所减少的成本，再减去 \CompShams{} 套随机对照成本变化绝对值的第 95 百分位。零线上方表示真实平移超过此参照。}
+
+\begin{center}\smalltext
+\begin{tabular}{l r r l r r}
+\hline
+训练组 & 空间外操作降幅 & 随机参照 & 配对差及 95\% 区间 & 正差种子 & 单侧 \(p\)\\
+\hline
+\CompRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 11}{单位为毫秒。两批各自按训练种子重抽。区间下界大于零且符号检验 \(p\leq0.05\) 才判该组通过。\CompVerdict{}}
+
+空间外分量占两组时距差平方长度的 \CompOrigEnergy{}\,\%、\CompRepEnergy{}\,\%。用新试次核验，操作后空间外均值差的长度只剩 \CompOrigHeld{}\,\%、\CompRepHeld{}\,\%。只拉平空间内分量时，成本分别减少 \CompOrigSpan{}、\CompRepSpan{} 毫秒。原成本为 \CompOrigBase{}、\CompRepBase{} 毫秒，拉平全部差值后为 \CompOrigBoth{}、\CompRepBoth{} 毫秒。各分量保留其原有长度。
+
+限幅后的主要配对差为 \CompOrigClip{}、\CompRepClip{} 毫秒，只比较共同正确试次时为 \CompOrigJoint{}、\CompRepJoint{} 毫秒。同一实际时距内，若两种首图同样加快，在少见减常见时就会相消。空间内既可含两种首图共享的时距变化，也含首图与时距的交互。两者各自对速度差的贡献仍待区分。
+
+\clearpage\bodytext
+\head{逐种子结果与研究边界}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.00}
+\begin{center}\smalltext
+\begin{tabular}{r r r r r r}
+\hline
+种子 & \(E_{\rm fixed}\) & \(E_{\rm adjacent}\) & \(E_{\rm variable}\) &
+固定减可变 & 专门减可变\\
+\hline
+\PairedRows
+\hline
+\end{tabular}
+\end{center}
+\capline{表 12}{双判断主实验四个留出时长的配对结果。每行是一个训练初始化。模型区间在完整种子对上重抽 20,000 次，八个种子限制了区间精度。}
+
+\subhead{与现有研究的关系}
+Piwek 等比较了固定及可变延迟下的颜色回忆泛化。Aquino 等在双模态延迟匹配中操控注意提示时点。\cite{piwek2023,aquino2026} Alleman 等以猕猴神经记录发现，交换错误可以来自对已记住项目的错误选择。\cite{alleman2024} 本项目的具体贡献，是在第一次判断后用两条晚规则、成对输入扰动和同一时刻的状态干预，量化旧证据能否按规则影响选择。
+
+监督目标奖励保留两路信息。中点仍有练习覆盖差异。状态平移可能影响整条后续轨迹。Dorian 等在小鼠 CA1 发现时间可解码程度随预期时距而变。\cite{dorian2025} 人类同任务记录可检验，控制首图、实际时距及运动准备后，探测前活动沿独立估计的熟悉方向波动是否预示反应速度。因果归属还需定向干预。
+
+权重、测试轨迹、匿名行为统计和运行前方案随附，复现命令见 README。
+
+\bibliographystyle{course}
+\bibliography{references}
+\end{document}
